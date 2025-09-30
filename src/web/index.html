@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ตรวจข่าวจริง/เท็จ | Thai Fake News</title>
+    <style>
+      :root {
+        --bg: #f6f7fb;
+        --card: #fff;
+        --text: #1e293b;
+        --muted: #64748b;
+        --primary: #2563eb;
+        --ok: #16a34a;
+        --warn: #f59e0b;
+        --danger: #dc2626;
+        --chip: #e5e7eb;
+        --shadow: 0 10px 25px rgba(2, 6, 23, 0.06);
+        --radius: 16px;
+      }
+      * {
+        box-sizing: border-box;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .container {
+        max-width: 1100px;
+        margin: 28px auto;
+        padding: 0 16px;
+      }
+      h1 {
+        font-size: 28px;
+        margin: 0 0 16px;
+      }
+      .card {
+        background: var(--card);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 120px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px;
+        font-size: 15px;
+        outline: none;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 12px;
+      }
+      select,
+      button {
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        background: #fff;
+        padding: 10px 12px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      button.primary {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+      }
+      button.ghost {
+        background: #fff;
+      }
+      .right {
+        margin-left: auto;
+      }
+      .pill {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        background: var(--chip);
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        color: #0f172a;
+      }
+      .pill.real {
+        background: #dcfce7;
+        color: #065f46;
+      }
+      .pill.fake {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .pill.distorted {
+        background: #fff7ed;
+        color: #9a3412;
+      }
+      .pill.same {
+        background: #e0f2fe;
+        color: #075985;
+      }
+      .pill.unrelated {
+        background: #e5e7eb;
+        color: #374151;
+      }
+      .pill.contradiction {
+        background: #ede9fe;
+        color: #5b21b6;
+      }
+      .pill.bad {
+        background: #fee2e2;
+        color: #7f1d1d;
+      }
+      .pill.warn {
+        background: #fff7ed;
+        color: #9a3412;
+      }
+      .progress {
+        height: 8px;
+        background: #f1f5f9;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .bar {
+        height: 100%;
+      }
+      .bar.ent {
+        background: #16a34a;
+      }
+      .bar.neu {
+        background: #64748b;
+      }
+      .bar.con {
+        background: #dc2626;
+      }
+      .progress-lg {
+        height: 14px;
+        background: #eef2f7;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .bar.cred {
+        height: 100%;
+        background: #16a34a;
+        transition: width 0.2s ease;
+      }
+      .bar.cred.mid {
+        background: #f59e0b;
+      }
+      .bar.cred.low {
+        background: #dc2626;
+      }
+      .item {
+        border-top: 1px dashed #e5e7eb;
+        padding-top: 12px;
+        margin-top: 12px;
+      }
+      .item h3 {
+        margin: 0 0 6px;
+        font-size: 16px;
+      }
+      .meta {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 4px 0 8px;
+      }
+      .content {
+        color: #374151;
+        line-height: 1.6;
+        white-space: pre-wrap;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .badge-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .footer {
+        padding: 18px 0;
+        color: #94a3b8;
+        text-align: center;
+      }
+      .hidden {
+        display: none;
+      }
+      .divider {
+        height: 1px;
+        background: #eef2f7;
+        margin: 12px 0;
+      }
+      .copy-toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--text);
+        color: #fff;
+        padding: 10px 14px;
+        border-radius: 10px;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.2s;
+      }
+      .copy-toast.show {
+        opacity: 1;
+        transform: none;
+      }
+      button[disabled] {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .btn-loading {
+        position: relative;
+        pointer-events: none;
+      }
+      .btn-loading::after {
+        content: "";
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        width: 16px;
+        height: 16px;
+        margin-top: -8px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.5);
+        border-top-color: #fff;
+        animation: spin 0.8s linear infinite;
+      }
+      button.ghost.btn-loading::after {
+        border-color: rgba(14, 21, 37, 0.25);
+        border-top-color: #0e1525;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .error {
+        margin-top: 10px;
+        font-size: 13px;
+        color: var(--danger);
+      }
+      .analysis {
+        font-size: 14px;
+        color: #334155;
+      }
+      .analysis pre {
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 6px 0 0;
+      }
+      .cred-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 10px;
+      }
+      .cred-label {
+        min-width: 110px;
+        font-weight: 600;
+      }
+      .cred-score {
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>ตรวจข่าวจริง/เท็จ | Thai Fake News</h1>
+
+      <div class="card">
+        <textarea
+          id="query"
+          placeholder="วางหรือพิมพ์ข่าวที่ต้องการตรวจสอบ…"></textarea>
+        <div class="row">
+          <label>จำนวนข่าวใกล้เคียง</label>
+          <select id="topk">
+            <option>3</option>
+            <option selected>5</option>
+            <option>8</option>
+            <option>10</option>
+          </select>
+          <button id="btnCheck" class="primary">ตรวจสอบข่าว</button>
+          <button id="btnClear" class="ghost">ล้างข้อความ</button>
+          <div id="modelTag" class="right small pill">
+            เชื่อมต่อเซิร์ฟเวอร์…
+          </div>
+        </div>
+        <div id="errTop" class="error hidden"></div>
+      </div>
+
+      <div class="card" id="summary">
+        <div class="row">
+          <div class="pill" id="bannerPill">
+            ยังไม่ชัดเจน ต้องพิจารณาเนื้อหาเพิ่มเติม
+          </div>
+          <button id="btnCopyAll" class="ghost right">
+            คัดลอกผลลัพธ์ทั้งหมด
+          </button>
+        </div>
+
+        <!-- credibility -->
+        <div class="cred-row">
+          <div class="cred-label">ความน่าเชื่อถือ</div>
+          <div style="flex: 1">
+            <div class="progress-lg">
+              <div id="barCred" class="bar cred" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="cred-score"><span id="credPercent">0</span>%</div>
+        </div>
+
+        <div class="row" style="margin-top: 8px">
+          <div style="flex: 1">
+            <div class="small">entailment</div>
+            <div class="progress">
+              <div id="barEnt" class="bar ent" style="width: 0%"></div>
+            </div>
+          </div>
+          <div style="flex: 1">
+            <div class="small">neutral</div>
+            <div class="progress">
+              <div id="barNeu" class="bar neu" style="width: 0%"></div>
+            </div>
+          </div>
+          <div style="flex: 1">
+            <div class="small">contradiction</div>
+            <div class="progress">
+              <div id="barCon" class="bar con" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row"><strong>ข่าวที่ใกล้เคียง</strong></div>
+        <div id="results"></div>
+      </div>
+
+      <div class="footer">© Thai Fake News Checker</div>
+    </div>
+
+    <div id="toast" class="copy-toast">คัดลอกแล้ว</div>
+
+    <script>
+      const $ = (sel) => document.querySelector(sel);
+
+      // -------------------- API helpers --------------------
+      const api = {
+        health: async () => {
+          try {
+            const r = await fetch("/health", { method: "GET" });
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          } catch {
+            return null;
+          }
+        },
+        verify: async (query, k, { timeoutMs = 90000 } = {}) => {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort("timeout"), timeoutMs);
+          try {
+            const r = await fetch("/api/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ query, k: Number(k) }),
+              signal: ctrl.signal,
+            });
+            const raw = await r.text();
+            if (!r.ok) {
+              let detail = "";
+              try {
+                detail = JSON.parse(raw)?.detail || raw;
+              } catch {
+                detail = raw;
+              }
+              throw new Error(
+                `Verify API ${r.status}${detail ? `: ${detail}` : ""}`
+              );
+            }
+            try {
+              return JSON.parse(raw);
+            } catch {
+              throw new Error("ผลลัพธ์ไม่ใช่ JSON ที่ถูกต้อง");
+            }
+          } finally {
+            clearTimeout(timer);
+          }
+        },
+        refs: async (rowIds) => {
+          if (!rowIds?.length) return { refs: {} };
+          const r = await fetch("/api/refs", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ rows: rowIds }),
+          });
+          if (!r.ok) throw new Error("refs " + r.status);
+          const out = await r.json();
+          const refs = {};
+          for (const it of out.items || []) {
+            if (it && it.row_id != null) refs[String(it.row_id)] = it.url || "";
+          }
+          return { refs };
+        },
+      };
+
+      // -------------------- UI helpers --------------------
+      function badge(label, cls) {
+        return `<span class="pill ${cls}">${label}</span>`;
+      }
+      function toast() {
+        const t = $("#toast");
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 1200);
+      }
+      function copyText(t) {
+        navigator.clipboard.writeText(t).then(toast);
+      }
+
+      function showTopError(msg, tone = "bad") {
+        const box = $("#errTop");
+        box.textContent = msg;
+        box.classList.remove("hidden");
+        const tag = $("#modelTag");
+        tag.classList.remove("bad", "warn");
+        tag.classList.add(tone === "bad" ? "bad" : "warn");
+      }
+      function clearTopError() {
+        const box = $("#errTop");
+        box.textContent = "";
+        box.classList.add("hidden");
+        $("#modelTag").classList.remove("bad", "warn");
+      }
+
+      function setLoading(isLoading, label = "กำลังตรวจสอบ…") {
+        const btn = $("#btnCheck");
+        const sumPill = $("#bannerPill");
+        if (isLoading) {
+          btn.classList.add("btn-loading", "primary");
+          btn.setAttribute("disabled", "true");
+          btn.dataset.prevText = btn.textContent;
+          btn.textContent = label;
+          sumPill.textContent = "กำลังประมวลผล…";
+        } else {
+          btn.classList.remove("btn-loading");
+          btn.removeAttribute("disabled");
+          if (btn.dataset.prevText) btn.textContent = btn.dataset.prevText;
+        }
+      }
+
+      // ---------- credibility logic ----------
+      function computeCredFromScores(scores) {
+        const ent = Number(scores?.entailment ?? 0);
+        const con = Number(scores?.contradiction ?? 0);
+        if (!isFinite(ent) || !isFinite(con)) return null;
+        return Math.max(0, Math.min(100, Math.round(ent - con)));
+      }
+      function extractCredFromBanner(text) {
+        if (!text) return null;
+        const m = String(text).match(/(\d+(?:\.\d+)?)\s*%/);
+        if (!m) return null;
+        const v = Number(m[1]);
+        return isFinite(v) ? Math.max(0, Math.min(100, v)) : null;
+        // หมายเหตุ: สมมติว่าบนแบนเนอร์ระบุเป็นเปอร์เซ็นต์อยู่แล้ว
+      }
+      function pickCredibility(res) {
+        // 1) ฝั่งแบ็กเอนด์ส่งมาโดยตรง
+        if (
+          res &&
+          typeof res.credibility === "number" &&
+          isFinite(res.credibility)
+        )
+          return Math.max(0, Math.min(100, res.credibility));
+
+        // 2) ดึงจากแบนเนอร์ถ้ามีรูปแบบ "xx.xx%"
+        const fromBanner = extractCredFromBanner(res?.banner?.text || "");
+        if (fromBanner != null) return fromBanner;
+
+        // 3) คำนวณจาก NLI scores เป็นทางเลือกสุดท้าย
+        const fromScores = computeCredFromScores(res?.nli_summary?.scores);
+        if (fromScores != null) return fromScores;
+
+        // 4) ไม่พบอะไรเลย
+        return 0;
+      }
+      function setCredibility(pct) {
+        const bar = $("#barCred");
+        const v = Math.max(0, Math.min(100, Number(pct) || 0));
+        $("#credPercent").innerText = v.toFixed(0);
+        bar.style.width = v + "%";
+        bar.classList.remove("mid", "low");
+        if (v < 40) bar.classList.add("low");
+        else if (v < 70) bar.classList.add("mid");
+      }
+
+      // -------------------- render --------------------
+      function render(res, refMap = {}) {
+        clearTopError();
+        $("#modelTag").textContent = res.model || "vector-first+qwen";
+
+        // แสดงแบนเนอร์ตามแบ็กเอนด์
+        const bannerText = res.banner?.text || "สรุปผลการประเมิน";
+        $("#bannerPill").innerText = bannerText;
+
+        // แถบ NLI (หากไม่มีคะแนนให้คง 0 โดยไม่ error)
+        const scores = res.nli_summary?.scores || {};
+        const ent = Number(scores?.entailment ?? 0);
+        const neu = Number(scores?.neutral ?? 0);
+        const con = Number(scores?.contradiction ?? 0);
+        $("#barEnt").style.width = (isFinite(ent) ? ent : 0) + "%";
+        $("#barNeu").style.width = (isFinite(neu) ? neu : 0) + "%";
+        $("#barCon").style.width = (isFinite(con) ? con : 0) + "%";
+
+        // ความน่าเชื่อถือ: sync ให้ตรงกับข้อความ/แบ็กเอนด์
+        const cred = pickCredibility(res);
+        setCredibility(cred);
+
+        const holder = $("#results");
+        holder.innerHTML = "";
+
+        const perMap = Object.fromEntries(
+          (res.per_result || []).map((x) => [
+            String(x.row_id),
+            x.same_story_badge || x,
+          ])
+        );
+
+        (res.results || []).forEach((r, i) => {
+          const badgeData = perMap[String(r.row_id)] || {};
+          const rel = badgeData?.relation || "uncertain";
+
+          let lib = "";
+          if (r.label === "real") lib = badge("ข่าวจริง", "real");
+          else if (r.label === "fake") lib = badge("ข่าวเท็จ", "fake");
+          else if (r.label === "distorted")
+            lib = badge("ข่าวบิดเบือน", "distorted");
+          else lib = badge("ไม่ทราบจากคลัง", "");
+
+          let cmp = "";
+          if (rel === "same") cmp = badge("ข่าวเดียวกัน", "same");
+          else if (rel === "contradiction")
+            cmp = badge("ข่าวขัดแย้ง", "contradiction");
+          else if (rel === "unrelated")
+            cmp = badge("ไม่เกี่ยวข้อง", "unrelated");
+          else cmp = badge("ยังไม่แน่ชัด", "");
+
+          const reasons = (badgeData?.reasons || [])
+            .map((x) => `• ${x}`)
+            .join("\n");
+          const conflicts = (badgeData?.conflicting_spans || [])
+            .map((s) => `- Q: ${s.q}\n  A: ${s.a}`)
+            .join("\n");
+
+          const fullId = `full_${i}`;
+          const moreId = `more_${i}`;
+
+          const refLink = refMap[String(r.row_id)] || r.url || "";
+          const refBtn = refLink
+            ? `<a href="${refLink}" target="_blank" rel="noopener noreferrer"><button class="ghost">แหล่งอ้างอิง</button></a>`
+            : `<button class="ghost" disabled>ไม่มีลิงก์อ้างอิงในคลัง</button>`;
+
+          holder.insertAdjacentHTML(
+            "beforeend",
+            `
+            <div class="item">
+              <div class="row" style="align-items:flex-start">
+                <div style="flex:1">
+                  <h3>#${i + 1} | ${r.title || "(ไม่มีชื่อเรื่อง)"} 
+                    <span class="small">similarity ${(r.score ?? 0).toFixed(
+                      3
+                    )}</span>
+                  </h3>
+                  <div class="meta badge-row">
+                    ${lib}
+                    ${cmp}
+                    ${r.source ? `<span class="pill">${r.source}</span>` : ""}
+                    ${r.date ? `<span class="pill">${r.date}</span>` : ""}
+                  </div>
+                  <div class="content" id="${moreId}">${
+              r.content_preview || ""
+            }</div>
+                  <div class="content hidden" id="${fullId}">${
+              r.content || ""
+            }</div>
+
+                  <div class="divider"></div>
+                  <div class="small"><strong>วิเคราะห์:</strong></div>
+                  <div class="content analysis">
+                    ${
+                      reasons
+                        ? `<pre style="white-space:pre-wrap">${reasons}</pre>`
+                        : '<span class="muted">-</span>'
+                    }
+                    ${
+                      conflicts
+                        ? `<div class="divider"></div><strong class="small">จุดที่ขัดแย้ง:</strong><pre style="white-space:pre-wrap">${conflicts}</pre>`
+                        : ""
+                    }
+                  </div>
+
+                  <div class="actions">
+                    ${refBtn}
+                    <button class="ghost" onclick="
+                      document.getElementById('${moreId}').classList.toggle('hidden');
+                      document.getElementById('${fullId}').classList.toggle('hidden');">แสดง/ซ่อน เนื้อหาทั้งหมด</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `
+          );
+        });
+
+        // ปุ่มคัดลอกทั้งหมด (แนบ credibility ที่ตัดสินแล้ว)
+        const items = (res.results || []).map((r) => {
+          const badgeData =
+            (res.per_result || []).find(
+              (x) => String(x.row_id) === String(r.row_id)
+            )?.same_story_badge || null;
+          return { result: r, analysis: badgeData };
+        });
+        const copyAll = {
+          query: res.query,
+          nli_summary: res.nli_summary,
+          credibility: cred, // ใช้ค่าที่เราเลือกแล้ว
+          banner: res.banner,
+          model: res.model,
+          items,
+          raw: { results: res.results, per_result: res.per_result },
+        };
+        $("#btnCopyAll").onclick = () =>
+          copyText(JSON.stringify(copyAll, null, 2));
+      }
+
+      async function fetchHealthAndTag() {
+        const h = await api.health();
+        const tag = $("#modelTag");
+        if (!h) {
+          tag.textContent = "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้";
+          tag.classList.add("bad");
+          return;
+        }
+        const engine = h.engine || "unknown";
+        const mode = h.mode || "vec-only";
+        const t = h.sim_threshold != null ? `, τ=${h.sim_threshold}` : "";
+        tag.textContent = `${mode} (${engine}${t})`;
+        tag.classList.remove("bad", "warn");
+        if (!h.qwen_ready) tag.classList.add("warn");
+      }
+
+      async function runVerify() {
+        clearTopError();
+        const q = $("#query").value.trim();
+        const k = $("#topk").value;
+        if (!q) {
+          showTopError("กรุณาใส่ข้อความข่าวก่อนตรวจ", "warn");
+          return;
+        }
+
+        setLoading(true);
+        $("#results").innerHTML = "";
+        $("#barEnt").style.width = "0%";
+        $("#barNeu").style.width = "0%";
+        $("#barCon").style.width = "0%";
+        setCredibility(0);
+
+        try {
+          const res = await api.verify(q, k, { timeoutMs: 120000 });
+
+          // ดึง URL อ้างอิงตาม row_id
+          let refMap = {};
+          try {
+            const rowIds = (res.results || []).map((r) => r.row_id);
+            if (rowIds.length) {
+              const out = await api.refs(rowIds);
+              refMap = out?.refs || {};
+            }
+          } catch (e) {
+            console.warn("refs lookup failed:", e);
+          }
+
+          render(res, refMap);
+        } catch (err) {
+          console.error(err);
+          const msg = String(err?.message || err);
+          if (msg.includes("timeout")) {
+            $("#bannerPill").innerText =
+              "หมดเวลาเชื่อมต่อ (timeout) — ลองใหม่อีกครั้ง";
+            showTopError("หมดเวลาเชื่อมต่อกับ /api/verify", "warn");
+          } else if (msg.includes("Verify API")) {
+            $("#bannerPill").innerText = "เกิดข้อผิดพลาดจากเซิร์ฟเวอร์";
+            showTopError(msg, "bad");
+          } else {
+            $("#bannerPill").innerText = "เกิดข้อผิดพลาด (ดูคอนโซล)";
+            showTopError("ไม่สามารถตรวจสอบได้: " + msg, "bad");
+          }
+          toast();
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      $("#btnCheck").onclick = runVerify;
+      $("#btnClear").onclick = () => {
+        $("#query").value = "";
+        $("#results").innerHTML = "";
+        $("#bannerPill").innerText = "ยังไม่ชัดเจน ต้องพิจารณาเนื้อหาเพิ่มเติม";
+        $("#barEnt").style.width = "0%";
+        $("#barNeu").style.width = "0%";
+        $("#barCon").style.width = "0%";
+        setCredibility(0);
+        clearTopError();
+      };
+      $("#query").addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          if (!$("#btnCheck").disabled) runVerify();
+        }
+      });
+
+      fetchHealthAndTag();
+      setInterval(fetchHealthAndTag, 30000);
+    </script>
+  </body>
+</html>

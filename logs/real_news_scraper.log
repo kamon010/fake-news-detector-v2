@@ -1,0 +1,210 @@
+2025-08-13 03:17:30,027 - __main__ - INFO - เริ่มรวบรวมข้อมูลจาก 3 แหล่งข่าวไทย
+2025-08-13 03:17:30,027 - __main__ - INFO - กำลังประมวลผล: ประชาชาติธุรกิจ
+2025-08-13 03:17:30,027 - __main__ - INFO - กำลังดึงข้อมูลจาก ประชาชาติธุรกิจ: https://www.prachachat.net/rss/
+2025-08-13 03:18:21,841 - __main__ - INFO - รวบรวมได้ 30 บทความภาษาไทยจาก ประชาชาติธุรกิจ
+2025-08-13 03:18:27,183 - __main__ - INFO - กำลังประมวลผล: สนุกดอทคอม
+2025-08-13 03:18:27,183 - __main__ - INFO - กำลังดึงข้อมูลจาก สนุกดอทคอม: https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml
+2025-08-13 03:19:07,937 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก สนุกดอทคอม
+2025-08-13 03:19:12,623 - __main__ - INFO - กำลังประมวลผล: ไทยรัฐออนไลน์
+2025-08-13 03:19:12,623 - __main__ - INFO - กำลังดึงข้อมูลจาก ไทยรัฐออนไลน์: https://www.thairath.co.th/rss/news
+2025-08-13 03:19:47,476 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก ไทยรัฐออนไลน์
+2025-08-13 03:19:52,024 - __main__ - INFO - รวบรวมข่าวภาษาไทยทั้งหมด (รอบนี้): 70 บทความ
+2025-08-13 03:19:52,027 - root - ERROR - Main execution error: No columns to parse from file
+2025-08-13 03:20:43,012 - __main__ - INFO - เริ่มรวบรวมข้อมูลจาก 3 แหล่งข่าวไทย
+2025-08-13 03:20:43,013 - __main__ - INFO - กำลังประมวลผล: ประชาชาติธุรกิจ
+2025-08-13 03:20:43,013 - __main__ - INFO - กำลังดึงข้อมูลจาก ประชาชาติธุรกิจ: https://www.prachachat.net/rss/
+2025-08-13 03:27:21,693 - __main__ - INFO - เริ่มรวบรวมข้อมูลจาก 3 แหล่งข่าวไทย
+2025-08-13 03:27:21,693 - __main__ - INFO - กำลังประมวลผล: ประชาชาติธุรกิจ
+2025-08-13 03:27:21,693 - __main__ - INFO - กำลังดึงข้อมูลจาก ประชาชาติธุรกิจ: https://www.prachachat.net/rss/
+2025-08-13 03:28:14,629 - __main__ - INFO - รวบรวมได้ 30 บทความภาษาไทยจาก ประชาชาติธุรกิจ
+2025-08-13 03:28:17,942 - __main__ - INFO - กำลังประมวลผล: สนุกดอทคอม
+2025-08-13 03:28:17,942 - __main__ - INFO - กำลังดึงข้อมูลจาก สนุกดอทคอม: https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml
+2025-08-13 03:29:03,259 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก สนุกดอทคอม
+2025-08-13 03:29:08,656 - __main__ - INFO - กำลังประมวลผล: ไทยรัฐออนไลน์
+2025-08-13 03:29:08,656 - __main__ - INFO - กำลังดึงข้อมูลจาก ไทยรัฐออนไลน์: https://www.thairath.co.th/rss/news
+2025-08-13 03:29:45,515 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก ไทยรัฐออนไลน์
+2025-08-13 03:29:49,485 - __main__ - INFO - รวบรวมข่าวภาษาไทยทั้งหมด (รอบนี้): 70 บทความ
+2025-08-13 03:29:49,505 - __main__ - INFO - บันทึก/อัปเดตมาสเตอร์: data/processed/news_master.csv (rows=70)
+2025-08-13 03:38:22,311 - __main__ - INFO - เริ่มรวบรวมข้อมูลจาก 3 แหล่งข่าวไทย
+2025-08-13 03:38:22,311 - __main__ - INFO - กำลังประมวลผล: ประชาชาติธุรกิจ
+2025-08-13 03:38:22,311 - __main__ - INFO - กำลังดึงข้อมูลจาก ประชาชาติธุรกิจ: https://www.prachachat.net/rss/
+2025-08-13 03:39:13,751 - __main__ - INFO - รวบรวมได้ 30 บทความภาษาไทยจาก ประชาชาติธุรกิจ
+2025-08-13 03:39:17,416 - __main__ - INFO - กำลังประมวลผล: สนุกดอทคอม
+2025-08-13 03:39:17,416 - __main__ - INFO - กำลังดึงข้อมูลจาก สนุกดอทคอม: https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml
+2025-08-13 03:40:08,582 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก สนุกดอทคอม
+2025-08-13 03:40:13,785 - __main__ - INFO - กำลังประมวลผล: ไทยรัฐออนไลน์
+2025-08-13 03:40:13,786 - __main__ - INFO - กำลังดึงข้อมูลจาก ไทยรัฐออนไลน์: https://www.thairath.co.th/rss/news
+2025-08-13 03:40:49,559 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก ไทยรัฐออนไลน์
+2025-08-13 03:40:52,659 - __main__ - INFO - รวบรวมข่าวภาษาไทยทั้งหมด (รอบนี้): 70 บทความ
+2025-08-13 03:40:52,679 - __main__ - INFO - บันทึก feedback การอัปเดตแล้ว: data/raw/real_news/logs/real_news_changes_20250813_034052.json
+2025-08-13 09:06:52,611 - __main__ - INFO - เริ่มรวบรวมข้อมูลจาก 3 แหล่งข่าวไทย
+2025-08-13 09:06:52,611 - __main__ - INFO - กำลังประมวลผล: ประชาชาติธุรกิจ
+2025-08-13 09:06:52,611 - __main__ - INFO - กำลังดึงข้อมูลจาก ประชาชาติธุรกิจ: https://www.prachachat.net/rss/
+2025-08-13 09:07:42,697 - __main__ - INFO - รวบรวมได้ 30 บทความภาษาไทยจาก ประชาชาติธุรกิจ
+2025-08-13 09:07:46,432 - __main__ - INFO - กำลังประมวลผล: สนุกดอทคอม
+2025-08-13 09:07:46,433 - __main__ - INFO - กำลังดึงข้อมูลจาก สนุกดอทคอม: https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml
+2025-08-13 09:07:47,169 - readability.readability - ERROR - error getting summary: 
+Traceback (most recent call last):
+  File "/Users/kamonratmeesak/Documents/TYGHT/fake-news-detector-v2/venv/lib/python3.13/site-packages/readability/readability.py", line 227, in summary
+    self._html(True)
+    ~~~~~~~~~~^^^^^^
+  File "/Users/kamonratmeesak/Documents/TYGHT/fake-news-detector-v2/venv/lib/python3.13/site-packages/readability/readability.py", line 153, in _html
+    self.html = self._parse(self.input)
+                ~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/kamonratmeesak/Documents/TYGHT/fake-news-detector-v2/venv/lib/python3.13/site-packages/readability/readability.py", line 166, in _parse
+    doc, self.encoding = build_doc(input)
+                         ~~~~~~~~~^^^^^^^
+  File "/Users/kamonratmeesak/Documents/TYGHT/fake-news-detector-v2/venv/lib/python3.13/site-packages/readability/htmls.py", line 16, in build_doc
+    encoding = get_encoding(page) or "utf-8"
+               ~~~~~~~~~~~~^^^^^^
+  File "/Users/kamonratmeesak/Documents/TYGHT/fake-news-detector-v2/venv/lib/python3.13/site-packages/readability/encoding.py", line 34, in get_encoding
+    RE_CHARSET.findall(page) + RE_PRAGMA.findall(page) + RE_XML.findall(page)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+TypeError: cannot use a string pattern on a bytes-like object
+2025-08-13 09:08:24,290 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก สนุกดอทคอม
+2025-08-13 09:08:28,362 - __main__ - INFO - กำลังประมวลผล: ไทยรัฐออนไลน์
+2025-08-13 09:08:28,363 - __main__ - INFO - กำลังดึงข้อมูลจาก ไทยรัฐออนไลน์: https://www.thairath.co.th/rss/news
+2025-08-13 09:09:04,846 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก ไทยรัฐออนไลน์
+2025-08-13 09:09:08,819 - __main__ - INFO - รวบรวมข่าวภาษาไทยทั้งหมด (รอบนี้): 70 บทความ
+2025-08-13 09:09:08,847 - __main__ - INFO - บันทึก feedback การอัปเดตแล้ว: data/raw/real_news/logs/real_news_changes_20250813_090908.json
+2025-08-17 18:15:30,339 - __main__ - INFO - เริ่มรวบรวมข้อมูลจาก 3 แหล่งข่าวไทย
+2025-08-17 18:15:30,339 - __main__ - INFO - กำลังประมวลผล: ประชาชาติธุรกิจ
+2025-08-17 18:15:30,339 - __main__ - INFO - กำลังดึงข้อมูลจาก ประชาชาติธุรกิจ: https://www.prachachat.net/rss/
+2025-08-17 18:16:23,655 - __main__ - INFO - รวบรวมได้ 30 บทความภาษาไทยจาก ประชาชาติธุรกิจ
+2025-08-17 18:16:28,869 - __main__ - INFO - กำลังประมวลผล: สนุกดอทคอม
+2025-08-17 18:16:28,869 - __main__ - INFO - กำลังดึงข้อมูลจาก สนุกดอทคอม: https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml
+2025-08-17 18:17:05,209 - readability.readability - ERROR - error getting summary: 
+Traceback (most recent call last):
+  File "/Users/kamonratmeesak/Documents/TYGHT/fake-news-detector-v2/venv/lib/python3.13/site-packages/readability/readability.py", line 227, in summary
+    self._html(True)
+    ~~~~~~~~~~^^^^^^
+  File "/Users/kamonratmeesak/Documents/TYGHT/fake-news-detector-v2/venv/lib/python3.13/site-packages/readability/readability.py", line 153, in _html
+    self.html = self._parse(self.input)
+                ~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/kamonratmeesak/Documents/TYGHT/fake-news-detector-v2/venv/lib/python3.13/site-packages/readability/readability.py", line 166, in _parse
+    doc, self.encoding = build_doc(input)
+                         ~~~~~~~~~^^^^^^^
+  File "/Users/kamonratmeesak/Documents/TYGHT/fake-news-detector-v2/venv/lib/python3.13/site-packages/readability/htmls.py", line 16, in build_doc
+    encoding = get_encoding(page) or "utf-8"
+               ~~~~~~~~~~~~^^^^^^
+  File "/Users/kamonratmeesak/Documents/TYGHT/fake-news-detector-v2/venv/lib/python3.13/site-packages/readability/encoding.py", line 34, in get_encoding
+    RE_CHARSET.findall(page) + RE_PRAGMA.findall(page) + RE_XML.findall(page)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+TypeError: cannot use a string pattern on a bytes-like object
+2025-08-17 18:17:10,402 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก สนุกดอทคอม
+2025-08-17 18:17:14,719 - __main__ - INFO - กำลังประมวลผล: ไทยรัฐออนไลน์
+2025-08-17 18:17:14,720 - __main__ - INFO - กำลังดึงข้อมูลจาก ไทยรัฐออนไลน์: https://www.thairath.co.th/rss/news
+2025-08-17 18:17:50,616 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก ไทยรัฐออนไลน์
+2025-08-17 18:17:54,971 - __main__ - INFO - รวบรวมข่าวภาษาไทยทั้งหมด (รอบนี้): 70 บทความ
+2025-08-17 18:17:55,009 - __main__ - INFO - บันทึก feedback การอัปเดตแล้ว: data/raw/real_news/logs/real_news_changes_20250817_181755.json
+2025-08-17 18:23:50,602 - root - ERROR - Main execution error: 'RealNewsScraper' object has no attribute 'scrape_all_sources'
+2025-08-17 18:24:05,655 - root - ERROR - Main execution error: 'RealNewsScraper' object has no attribute 'scrape_all_sources'
+2025-08-17 18:30:38,290 - __main__ - INFO - เริ่มรวบรวมข้อมูลจาก 3 แหล่งข่าวไทย
+2025-08-17 18:30:38,290 - __main__ - INFO - กำลังประมวลผล: ประชาชาติธุรกิจ
+2025-08-17 18:30:38,290 - __main__ - INFO - กำลังดึงข้อมูลจาก ประชาชาติธุรกิจ: https://www.prachachat.net/rss/
+2025-08-17 18:31:27,477 - __main__ - INFO - รวบรวมได้ 30 บทความภาษาไทยจาก ประชาชาติธุรกิจ
+2025-08-17 18:31:31,721 - __main__ - INFO - กำลังประมวลผล: สนุกดอทคอม
+2025-08-17 18:31:31,721 - __main__ - INFO - กำลังดึงข้อมูลจาก สนุกดอทคอม: https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml
+2025-08-17 18:32:05,215 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก สนุกดอทคอม
+2025-08-17 18:32:09,553 - __main__ - INFO - กำลังประมวลผล: ไทยรัฐออนไลน์
+2025-08-17 18:32:09,553 - __main__ - INFO - กำลังดึงข้อมูลจาก ไทยรัฐออนไลน์: https://www.thairath.co.th/rss/news
+2025-08-17 18:32:43,590 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก ไทยรัฐออนไลน์
+2025-08-17 18:32:47,821 - __main__ - INFO - รวบรวมข่าวภาษาไทยทั้งหมด (รอบนี้): 70 บทความ
+2025-08-17 18:32:47,864 - __main__ - INFO - บันทึก feedback การอัปเดตแล้ว: data/raw/real_news/logs/real_news_changes_20250817_183247.json
+2025-09-09 19:31:58,706 - __main__ - INFO - เริ่มรวบรวมข้อมูลจาก 3 แหล่งข่าวไทย
+2025-09-09 19:31:58,706 - __main__ - INFO - กำลังประมวลผล: ประชาชาติธุรกิจ
+2025-09-09 19:31:58,706 - __main__ - INFO - กำลังดึงข้อมูลจาก ประชาชาติธุรกิจ: https://www.prachachat.net/rss/
+2025-09-09 19:32:52,649 - __main__ - INFO - รวบรวมได้ 30 บทความภาษาไทยจาก ประชาชาติธุรกิจ
+2025-09-09 19:32:57,991 - __main__ - INFO - กำลังประมวลผล: สนุกดอทคอม
+2025-09-09 19:32:57,991 - __main__ - INFO - กำลังดึงข้อมูลจาก สนุกดอทคอม: https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml
+2025-09-09 19:33:44,272 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก สนุกดอทคอม
+2025-09-09 19:33:48,553 - __main__ - INFO - กำลังประมวลผล: ไทยรัฐออนไลน์
+2025-09-09 19:33:48,553 - __main__ - INFO - กำลังดึงข้อมูลจาก ไทยรัฐออนไลน์: https://www.thairath.co.th/rss/news
+2025-09-09 19:34:24,043 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก ไทยรัฐออนไลน์
+2025-09-09 19:34:27,329 - __main__ - INFO - รวบรวมข่าวภาษาไทยทั้งหมด (รอบนี้): 70 บทความ
+2025-09-09 19:34:27,377 - __main__ - INFO - บันทึก feedback การอัปเดตแล้ว: data/raw/real_news/logs/real_news_changes_20250909_193427.json
+2025-09-11 23:16:50,575 - __main__ - INFO - เริ่มรวบรวมข้อมูลจาก 3 แหล่งข่าวไทย
+2025-09-11 23:16:50,575 - __main__ - INFO - กำลังประมวลผล: ประชาชาติธุรกิจ
+2025-09-11 23:16:50,575 - __main__ - INFO - กำลังดึงข้อมูลจาก ประชาชาติธุรกิจ: https://www.prachachat.net/rss/
+2025-09-11 23:17:40,204 - __main__ - INFO - รวบรวมได้ 30 บทความภาษาไทยจาก ประชาชาติธุรกิจ
+2025-09-11 23:17:43,330 - __main__ - INFO - กำลังประมวลผล: สนุกดอทคอม
+2025-09-11 23:17:43,331 - __main__ - INFO - กำลังดึงข้อมูลจาก สนุกดอทคอม: https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml
+2025-09-11 23:18:24,249 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก สนุกดอทคอม
+2025-09-11 23:18:28,345 - __main__ - INFO - กำลังประมวลผล: ไทยรัฐออนไลน์
+2025-09-11 23:18:28,345 - __main__ - INFO - กำลังดึงข้อมูลจาก ไทยรัฐออนไลน์: https://www.thairath.co.th/rss/news
+2025-09-11 23:19:02,016 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก ไทยรัฐออนไลน์
+2025-09-11 23:19:05,646 - __main__ - INFO - รวบรวมข่าวภาษาไทยทั้งหมด (รอบนี้): 70 บทความ
+2025-09-11 23:19:05,704 - __main__ - INFO - บันทึก feedback การอัปเดตแล้ว: data/raw/real_news/logs/real_news_changes_20250911_231905.json
+2025-09-12 09:17:30,613 - __main__ - INFO - เริ่มรวบรวมข้อมูลจาก 3 แหล่งข่าวไทย
+2025-09-12 09:17:30,613 - __main__ - INFO - กำลังประมวลผล: ประชาชาติธุรกิจ
+2025-09-12 09:17:30,613 - __main__ - INFO - กำลังดึงข้อมูลจาก ประชาชาติธุรกิจ: https://www.prachachat.net/rss/
+2025-09-12 09:18:22,525 - __main__ - INFO - รวบรวมได้ 30 บทความภาษาไทยจาก ประชาชาติธุรกิจ
+2025-09-12 09:18:25,764 - __main__ - INFO - กำลังประมวลผล: สนุกดอทคอม
+2025-09-12 09:18:25,764 - __main__ - INFO - กำลังดึงข้อมูลจาก สนุกดอทคอม: https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml
+2025-09-12 09:19:09,608 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก สนุกดอทคอม
+2025-09-12 09:19:14,208 - __main__ - INFO - กำลังประมวลผล: ไทยรัฐออนไลน์
+2025-09-12 09:19:14,208 - __main__ - INFO - กำลังดึงข้อมูลจาก ไทยรัฐออนไลน์: https://www.thairath.co.th/rss/news
+2025-09-12 09:19:46,887 - __main__ - INFO - รวบรวมได้ 19 บทความภาษาไทยจาก ไทยรัฐออนไลน์
+2025-09-12 09:19:50,390 - __main__ - INFO - รวบรวมข่าวภาษาไทยทั้งหมด (รอบนี้): 69 บทความ
+2025-09-12 09:19:50,454 - __main__ - INFO - บันทึก feedback การอัปเดตแล้ว: data/raw/real_news/logs/real_news_changes_20250912_091950.json
+2025-09-15 23:11:29,067 - __main__ - INFO - เริ่มรวบรวมข้อมูลจาก 3 แหล่งข่าวไทย
+2025-09-15 23:11:29,068 - __main__ - INFO - กำลังประมวลผล: ประชาชาติธุรกิจ
+2025-09-15 23:11:29,068 - __main__ - INFO - กำลังดึงข้อมูลจาก ประชาชาติธุรกิจ: https://www.prachachat.net/rss/
+2025-09-15 23:12:19,516 - __main__ - INFO - รวบรวมได้ 30 บทความภาษาไทยจาก ประชาชาติธุรกิจ
+2025-09-15 23:12:23,772 - __main__ - INFO - กำลังประมวลผล: สนุกดอทคอม
+2025-09-15 23:12:23,772 - __main__ - INFO - กำลังดึงข้อมูลจาก สนุกดอทคอม: https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml
+2025-09-15 23:13:42,909 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก สนุกดอทคอม
+2025-09-15 23:13:47,714 - __main__ - INFO - กำลังประมวลผล: ไทยรัฐออนไลน์
+2025-09-15 23:13:47,715 - __main__ - INFO - กำลังดึงข้อมูลจาก ไทยรัฐออนไลน์: https://www.thairath.co.th/rss/news
+2025-09-15 23:14:24,114 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก ไทยรัฐออนไลน์
+2025-09-15 23:14:30,116 - __main__ - INFO - รวบรวมข่าวภาษาไทยทั้งหมด (รอบนี้): 70 บทความ
+2025-09-15 23:14:30,184 - __main__ - INFO - บันทึก feedback การอัปเดตแล้ว: data/raw/real_news/logs/real_news_changes_20250915_231430.json
+2025-09-16 16:09:29,051 - __main__ - INFO - เริ่มรวบรวมข้อมูลจาก 3 แหล่งข่าวไทย
+2025-09-16 16:09:29,051 - __main__ - INFO - กำลังประมวลผล: ประชาชาติธุรกิจ
+2025-09-16 16:09:29,051 - __main__ - INFO - กำลังดึงข้อมูลจาก ประชาชาติธุรกิจ: https://www.prachachat.net/rss/
+2025-09-16 16:10:21,767 - __main__ - INFO - รวบรวมได้ 30 บทความภาษาไทยจาก ประชาชาติธุรกิจ
+2025-09-16 16:10:27,697 - __main__ - INFO - กำลังประมวลผล: สนุกดอทคอม
+2025-09-16 16:10:27,698 - __main__ - INFO - กำลังดึงข้อมูลจาก สนุกดอทคอม: https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml
+2025-09-16 16:11:10,471 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก สนุกดอทคอม
+2025-09-16 16:11:15,239 - __main__ - INFO - กำลังประมวลผล: ไทยรัฐออนไลน์
+2025-09-16 16:11:15,239 - __main__ - INFO - กำลังดึงข้อมูลจาก ไทยรัฐออนไลน์: https://www.thairath.co.th/rss/news
+2025-09-16 16:11:50,990 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก ไทยรัฐออนไลน์
+2025-09-16 16:11:56,578 - __main__ - INFO - รวบรวมข่าวภาษาไทยทั้งหมด (รอบนี้): 70 บทความ
+2025-09-16 16:11:56,652 - __main__ - INFO - บันทึก feedback การอัปเดตแล้ว: data/raw/real_news/logs/real_news_changes_20250916_161156.json
+2025-09-17 09:13:34,640 - __main__ - INFO - เริ่มรวบรวมข้อมูลจาก 3 แหล่งข่าวไทย
+2025-09-17 09:13:34,640 - __main__ - INFO - กำลังประมวลผล: ประชาชาติธุรกิจ
+2025-09-17 09:13:34,640 - __main__ - INFO - กำลังดึงข้อมูลจาก ประชาชาติธุรกิจ: https://www.prachachat.net/rss/
+2025-09-17 09:14:25,450 - __main__ - INFO - รวบรวมได้ 30 บทความภาษาไทยจาก ประชาชาติธุรกิจ
+2025-09-17 09:14:30,628 - __main__ - INFO - กำลังประมวลผล: สนุกดอทคอม
+2025-09-17 09:14:30,628 - __main__ - INFO - กำลังดึงข้อมูลจาก สนุกดอทคอม: https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml
+2025-09-17 09:15:15,845 - __main__ - INFO - รวบรวมได้ 19 บทความภาษาไทยจาก สนุกดอทคอม
+2025-09-17 09:15:21,322 - __main__ - INFO - กำลังประมวลผล: ไทยรัฐออนไลน์
+2025-09-17 09:15:21,322 - __main__ - INFO - กำลังดึงข้อมูลจาก ไทยรัฐออนไลน์: https://www.thairath.co.th/rss/news
+2025-09-17 09:16:00,525 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก ไทยรัฐออนไลน์
+2025-09-17 09:16:04,320 - __main__ - INFO - รวบรวมข่าวภาษาไทยทั้งหมด (รอบนี้): 69 บทความ
+2025-09-17 09:16:04,398 - __main__ - INFO - บันทึก feedback การอัปเดตแล้ว: data/raw/real_news/logs/real_news_changes_20250917_091604.json
+2025-09-29 19:10:19,778 - __main__ - INFO - เริ่มรวบรวมข้อมูลจาก 3 แหล่งข่าวไทย
+2025-09-29 19:10:19,779 - __main__ - INFO - กำลังประมวลผล: ประชาชาติธุรกิจ
+2025-09-29 19:10:19,779 - __main__ - INFO - กำลังดึงข้อมูลจาก ประชาชาติธุรกิจ: https://www.prachachat.net/rss/
+2025-09-29 19:11:07,928 - __main__ - INFO - รวบรวมได้ 30 บทความภาษาไทยจาก ประชาชาติธุรกิจ
+2025-09-29 19:11:13,477 - __main__ - INFO - กำลังประมวลผล: สนุกดอทคอม
+2025-09-29 19:11:13,478 - __main__ - INFO - กำลังดึงข้อมูลจาก สนุกดอทคอม: https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml
+2025-09-29 19:12:05,117 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก สนุกดอทคอม
+2025-09-29 19:12:08,934 - __main__ - INFO - กำลังประมวลผล: ไทยรัฐออนไลน์
+2025-09-29 19:12:08,935 - __main__ - INFO - กำลังดึงข้อมูลจาก ไทยรัฐออนไลน์: https://www.thairath.co.th/rss/news
+2025-09-29 19:13:07,625 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก ไทยรัฐออนไลน์
+2025-09-29 19:13:13,385 - __main__ - INFO - รวบรวมข่าวภาษาไทยทั้งหมด (รอบนี้): 70 บทความ
+2025-09-29 19:13:13,470 - __main__ - INFO - บันทึก feedback การอัปเดตแล้ว: data/raw/real_news/logs/real_news_changes_20250929_191313.json
+2025-09-30 09:56:11,389 - __main__ - INFO - เริ่มรวบรวมข้อมูลจาก 3 แหล่งข่าวไทย
+2025-09-30 09:56:11,389 - __main__ - INFO - กำลังประมวลผล: ประชาชาติธุรกิจ
+2025-09-30 09:56:11,389 - __main__ - INFO - กำลังดึงข้อมูลจาก ประชาชาติธุรกิจ: https://www.prachachat.net/rss/
+2025-09-30 09:56:59,330 - __main__ - INFO - รวบรวมได้ 30 บทความภาษาไทยจาก ประชาชาติธุรกิจ
+2025-09-30 09:57:03,143 - __main__ - INFO - กำลังประมวลผล: สนุกดอทคอม
+2025-09-30 09:57:03,143 - __main__ - INFO - กำลังดึงข้อมูลจาก สนุกดอทคอม: https://rssfeeds.sanook.com/rss/feeds/sanook/news.index.xml
+2025-09-30 09:57:11,759 - __main__ - ERROR - Error extracting content from https://www.sanook.com/news/9848386/: 'NoneType' object has no attribute 'get'
+2025-09-30 09:57:52,083 - __main__ - INFO - รวบรวมได้ 19 บทความภาษาไทยจาก สนุกดอทคอม
+2025-09-30 09:57:55,793 - __main__ - INFO - กำลังประมวลผล: ไทยรัฐออนไลน์
+2025-09-30 09:57:55,793 - __main__ - INFO - กำลังดึงข้อมูลจาก ไทยรัฐออนไลน์: https://www.thairath.co.th/rss/news
+2025-09-30 09:58:32,130 - __main__ - INFO - รวบรวมได้ 20 บทความภาษาไทยจาก ไทยรัฐออนไลน์
+2025-09-30 09:58:35,760 - __main__ - INFO - รวบรวมข่าวภาษาไทยทั้งหมด (รอบนี้): 69 บทความ
+2025-09-30 09:58:35,861 - __main__ - INFO - บันทึก feedback การอัปเดตแล้ว: data/raw/real_news/logs/real_news_changes_20250930_095835.json

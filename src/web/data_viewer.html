@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>KHM News Viewer</title>
+    <style>
+      :root {
+        --bg: #f7f9fc;
+        --card: #fff;
+        --text: #0f172a;
+        --muted: #64748b;
+        --border: #e5e7eb;
+        --primary: #2563eb;
+      }
+      * {
+        box-sizing: border-box;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .container {
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 0 16px;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 14px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      input,
+      select,
+      button {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 14px;
+        background: #fff;
+      }
+      button.primary {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+      }
+      button.ghost {
+        background: transparent;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+        padding: 8px 6px;
+        vertical-align: top;
+      }
+      th {
+        background: #f1f5f9;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .link {
+        color: var(--primary);
+        text-decoration: none;
+      }
+      .meta {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .grow {
+        flex: 1;
+      }
+      .right {
+        margin-left: auto;
+      }
+      .nowrap {
+        white-space: nowrap;
+      }
+      .table-wrap {
+        padding: 0;
+        overflow: auto;
+        max-height: 75vh;
+      }
+      .pill {
+        font-size: 12px;
+        padding: 2px 8px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>KHM News Viewer</h1>
+
+      <div class="card" style="margin-bottom: 12px">
+        <div class="row" style="margin-bottom: 8px">
+          <input id="q" class="grow" placeholder="ค้นหาในหัวข้อ/เนื้อหา…" />
+          <select id="src" class="nowrap" style="min-width: 180px">
+            <option value="">(ทุกแหล่ง)</option>
+          </select>
+          <input
+            id="dateFrom"
+            type="date"
+            class="nowrap"
+            title="ตั้งแต่วันที่ (published_date)" />
+          <input
+            id="dateTo"
+            type="date"
+            class="nowrap"
+            title="ถึงวันที่ (published_date)" />
+          <select id="sort" class="nowrap" title="เรียงลำดับ">
+            <option value="published_date:desc" selected>
+              ล่าสุดตามวันเผยแพร่
+            </option>
+            <option value="published_date:asc">เก่าก่อนตามวันเผยแพร่</option>
+            <option value="scraped_date:desc">ล่าสุดตามวันดึง</option>
+            <option value="scraped_date:asc">เก่าก่อนตามวันดึง</option>
+          </select>
+          <select id="limit" class="nowrap" title="จำนวนต่อหน้า">
+            <option>50</option>
+            <option selected>200</option>
+            <option>500</option>
+            <option>1000</option>
+          </select>
+          <button class="primary" id="btnLoad">โหลดข้อมูล</button>
+          <span id="status" class="meta right"></span>
+        </div>
+        <div class="row">
+          <span id="activeFilters" class="meta"></span>
+          <span class="right">
+            <button id="prev" class="ghost">&larr; ก่อนหน้า</button>
+            <span id="pageInfo" class="pill">หน้า 1</span>
+            <button id="next" class="ghost">ถัดไป &rarr;</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="card table-wrap">
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th style="width: 26%">title</th>
+              <th style="width: 36%">content</th>
+              <th style="width: 15%">link</th>
+              <th style="width: 8%">source</th>
+              <th style="width: 15%">published_date</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      const $ = (s) => document.querySelector(s);
+
+      const state = {
+        offset: 0,
+        total: 0,
+      };
+
+      async function fetchJSON(url) {
+        const r = await fetch(url);
+        if (!r.ok) {
+          let msg = r.status + " " + r.statusText;
+          try {
+            const j = await r.json();
+            if (j && j.error) msg = j.error;
+          } catch {}
+          throw new Error(msg);
+        }
+        return r.json();
+      }
+
+      function esc(s) {
+        return (s || "").replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])
+        );
+      }
+
+      function buildParams() {
+        const q = $("#q").value.trim();
+        const src = $("#src").value.trim();
+        const limit = parseInt($("#limit").value, 10) || 200;
+        const sort = $("#sort").value;
+        const df = $("#dateFrom").value.trim();
+        const dt = $("#dateTo").value.trim();
+
+        const params = new URLSearchParams();
+        if (q) params.set("q", q);
+        if (src) params.set("source", src);
+        if (df) params.set("date_from", df);
+        if (dt) params.set("date_to", dt);
+        params.set("limit", String(limit));
+        params.set("offset", String(state.offset || 0));
+        params.set("sort", sort);
+        return params;
+      }
+
+      function renderFiltersBadge() {
+        const badges = [];
+        const q = $("#q").value.trim();
+        const src = $("#src").value.trim();
+        const df = $("#dateFrom").value.trim();
+        const dt = $("#dateTo").value.trim();
+        if (q) badges.push(`ค้นหา: “${esc(q)}”`);
+        if (src) badges.push(`แหล่งข่าว: ${esc(src)}`);
+        if (df || dt)
+          badges.push(`ช่วงวันที่: ${esc(df || "…")} → ${esc(dt || "…")}`);
+        $("#activeFilters").innerHTML = badges.length
+          ? badges.map((b) => `<span class="pill">${b}</span>`).join(" ")
+          : "";
+      }
+
+      function renderRows(items) {
+        const tbody = $("#rows");
+        tbody.innerHTML = "";
+        for (const it of items) {
+          const link = it.link
+            ? `<a class="link" href="${esc(
+                it.link
+              )}" target="_blank" rel="noopener">เปิด</a>`
+            : "";
+          const row = `
+            <tr>
+              <td>${esc(it.title)}</td>
+              <td>${esc(it.content)}</td>
+              <td>${link}</td>
+              <td>${esc(it.source)}</td>
+              <td>
+                <div>${esc(it.published_date || "")}</div>
+                <div class="meta">${esc(it.scraped_date || "")}</div>
+              </td>
+            </tr>`;
+          tbody.insertAdjacentHTML("beforeend", row);
+        }
+      }
+
+      function updatePaging(count, total, limit) {
+        const page = Math.floor((state.offset || 0) / limit) + 1;
+        const pages = Math.max(1, Math.ceil((total || 0) / limit));
+        $("#pageInfo").textContent = `หน้า ${page} / ${pages}`;
+        $("#prev").disabled = state.offset <= 0;
+        $("#next").disabled = state.offset + limit >= total;
+        $("#status").textContent = `แสดง ${count} รายการ จากทั้งหมด ${total}`;
+      }
+
+      async function loadSources() {
+        try {
+          const data = await fetchJSON("/api/sources");
+          const sel = $("#src");
+          const current = sel.value;
+          sel.innerHTML =
+            `<option value="">(ทุกแหล่ง)</option>` +
+            (data.sources || [])
+              .map(
+                (o) =>
+                  `<option value="${esc(o.source)}">${esc(o.source)} (${
+                    o.count
+                  })</option>`
+              )
+              .join("");
+          // รักษาค่าที่เลือกเดิมไว้ถ้าเจอ
+          [...sel.options].some((opt) =>
+            opt.value === current ? ((sel.value = current), true) : false
+          );
+        } catch (e) {
+          console.warn("load sources failed:", e.message);
+        }
+      }
+
+      async function loadData() {
+        const params = buildParams();
+        const url =
+          "/api/data" + (params.toString() ? "?" + params.toString() : "");
+        $("#status").textContent = "กำลังโหลด…";
+        renderFiltersBadge();
+        try {
+          const data = await fetchJSON(url);
+          renderRows(data.rows || []);
+          state.total = data.total || 0;
+          const limit = parseInt($("#limit").value, 10) || 200;
+          updatePaging(data.count || 0, state.total, limit);
+        } catch (e) {
+          $("#rows").innerHTML = "";
+          $("#status").textContent = "โหลดไม่สำเร็จ: " + e.message;
+        }
+      }
+
+      // events
+      $("#btnLoad").onclick = () => {
+        state.offset = 0;
+        loadData();
+      };
+      $("#limit").onchange = () => {
+        state.offset = 0;
+        loadData();
+      };
+      $("#sort").onchange = () => {
+        state.offset = 0;
+        loadData();
+      };
+      $("#src").onchange = () => {
+        state.offset = 0;
+        loadData();
+      };
+      $("#dateFrom").onchange = () => {
+        state.offset = 0;
+        loadData();
+      };
+      $("#dateTo").onchange = () => {
+        state.offset = 0;
+        loadData();
+      };
+      $("#q").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          state.offset = 0;
+          loadData();
+        }
+      });
+      $("#prev").onclick = () => {
+        const limit = parseInt($("#limit").value, 10) || 200;
+        state.offset = Math.max(0, (state.offset || 0) - limit);
+        loadData();
+      };
+      $("#next").onclick = () => {
+        const limit = parseInt($("#limit").value, 10) || 200;
+        state.offset = (state.offset || 0) + limit;
+        loadData();
+      };
+
+      // initial
+      loadSources().then(loadData);
+    </script>
+  </body>
+</html>
